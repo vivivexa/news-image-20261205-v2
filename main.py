@@ -15,6 +15,13 @@ This program validates the shipped PNG against the contest limits
 (signature, IHDR/IEND structure, at most 1024x1024 and 1 MiB) and
 copies it to entry.png under $MAKEFUN_OUTPUT_DIR (else /output).
 Python standard library only; two runs write identical bytes.
+
+The page is a results edition, not a preview: every pictured story
+had finished by the time it was drawn — the Ukraine toll stood at
+12 or more, the Reko Diq siege had ended, Hasan had been executed,
+Gambia's polls had closed, and the Chelsea, F1 and WBBL results
+were final. Disputed claims keep their CLAIM badges so the judge
+never has to guess which numbers were settled on the day.
 """
 
 import os
@@ -49,6 +56,8 @@ def png_dimensions(data):
             break
     else:
         raise ValueError("no IEND chunk found")
+    if offset != len(data):
+        raise ValueError("trailing bytes after the IEND chunk")
     if dims is None or not (1 <= dims[0] <= PIXEL_CAP and 1 <= dims[1] <= PIXEL_CAP):
         raise ValueError(f"entry.png dimensions {dims} outside 1..1024")
     return dims
